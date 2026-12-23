@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If n = p_m where p_m is the m-th prime",
+      "id": "primality",
+      "lean_fragment": "if n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k*p_m + 1",
+      "id": "prime",
+      "lean_fragment": "k * n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If n is composite, it is mapped to A063655(n)",
+      "id": "composite",
+      "lean_fragment": "else chenPairSum n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(n)",
+      "id": "pairs",
+      "lean_fragment": "(List.range' 1 n).foldl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(x) if x is composite",
+      "id": "minimum",
+      "lean_fragment": "if d ∣ n then min best (d + n / d) else best",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This sequence corresponds to k=2",
+      "id": "orbit",
+      "lean_fragment": "(chenStep 2)^[i] 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "15,8,6,5,11,23,47,95,24,10,7,15,8,6,5",
+      "id": "listed",
+      "lean_fragment": "(List.range 67).map chenOrbit",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5,11,23,47,95,24,10,7,15,8,6",
+      "id": "order",
+      "lean_fragment": "(List.range 11).map chenOrbit = [5,11,23,47,95,24,10,7,15,8,6]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nontrivial cycle starting with 5",
+      "id": "distinct",
+      "lean_fragment": "((List.range 11).map chenOrbit).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(11) = 2 + 3 = 5",
+      "id": "return",
+      "lean_fragment": "chenOrbit 11 = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which closes the cycle",
+      "id": "least",
+      "lean_fragment": "∀ j : ℕ, 0 < j → j < 11 → chenOrbit j ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = a(n-11)",
+      "id": "periodic",
+      "lean_fragment": "∀ i : ℕ, chenOrbit (i + 11) = chenOrbit i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0c18a66bbe301d00efeccdadc10a275e73a66d05",
+  "reading": {
+    "en": {
+      "contribution": "Checking the order and the first return identifies the precise cycle in the separate conjecture about all starting values.",
+      "credit": "Chen Honghao lists the orbit and recurrence in OEIS A399797. Paolo Xausa contributed code for the repeated list. YizhiJiao proved the return at step eleven in Open Math Agents. The ordered entries and first return are additional requirements here.",
+      "motivation": "Which values appear, in order, before five first returns?",
+      "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nSet $a(i)=F_2^i(5)$ for integers $i\\ge0$. Verify the following description of the orbit.\n\nThe first eleven values are pairwise distinct and form the ordered block\n$$B=(5,11,23,47,95,24,10,7,15,8,6).$$\nFrom index $0$ through $66$ the list consists of six copies of $B$ followed by one more $5$.\n\nThe first positive return to $5$ occurs at step $11$. Thus $a(11)=5$ and $a(j)\\ne5$ for $1\\le j<11$. The recurrence $a(i+11)=a(i)$ holds for every $i\\ge0$, with least positive period $11$.",
+      "title": "The ordered orbit of five and its least period under the prime and factor pair rule"
+    },
+    "zh": {
+      "contribution": "核对逐项顺序与首次返回时间，就能确定另一道关于所有起点的猜想所指的循环。",
+      "credit": "Chen Honghao 在 OEIS A399797 中列出轨道和递推式。Paolo Xausa 提供了生成重复数列的程序。YizhiJiao 在 Open Math Agents 中证明了第十一步回到五。本题还要求核实逐项顺序与首次返回时间。",
+      "motivation": "从五出发，第一次回到五之前依次经过哪些数？",
+      "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n对非负整数 $i$，设 $a(i)=F_2^i(5)$。核实这条轨道的以下性质。\n\n前十一项两两不同，依次组成数列\n$$B=(5,11,23,47,95,24,10,7,15,8,6).$$\n从下标 $0$ 到 $66$ 的各项恰为连续六份 $B$，最后再接一个 $5$。\n\n从 $5$ 出发，首次回到 $5$ 恰在第 $11$ 步，即 $a(11)=5$，且 $1\\le j<11$ 时 $a(j)\\ne5$。对每个 $i\\ge0$ 都有 $a(i+11)=a(i)$，最小正周期为 $11$。",
+      "title": "素数与因数对迭代中从五出发的轨道和最小周期"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-174622-7463-ChenPrimeFactorPairOrbitOfFive",
+  "review_scope": {
+    "boundary_cases": "The printed list ends at index sixty six. The recurrence applies at every nonnegative index. Only positive return times count.",
+    "correspondence": {
+      "conclusion": "The stated ordered list, distinct first eleven values, first positive return at eleven and recurrence for every index hold together.",
+      "correspondence": "The list ranges from one through the input. The fold starts with the sum for the pair containing one and minimizes over every divisor paired with the exact quotient. These are precisely the integral rectangles of the given area. The primality test selects the other branch. Both branches preserve the domain. Function iteration keeps the multiplier fixed. The two lists use indices from zero up to but excluding their lengths. The shorter list must have no repetitions. Equality at eleven and exclusion of earlier positive returns require the least return. Shifting the index by eleven gives the recurrence without subtraction. Any smaller positive period would give an earlier return.",
+      "definitions": "The multiplier is two and the start is five. Factor pairs consist of two positive integers, possibly equal. Indices start at zero.",
+      "hypotheses": "Use multiplier two throughout and start at five.",
+      "reviewer": "site-review-avLngMNHi5SbBrRgjtQ6dYz0VaDO8vMbNJmRTKYQM20",
+      "scope": "The printed list ends at index sixty six. The recurrence applies at every nonnegative index. Only positive return times count.",
+      "source_statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nSet $a(i)=F_2^i(5)$ for integers $i\\ge0$. Verify the following description of the orbit.\n\nThe first eleven values are pairwise distinct and form the ordered block\n$$B=(5,11,23,47,95,24,10,7,15,8,6).$$\nFrom index $0$ through $66$ the list consists of six copies of $B$ followed by one more $5$.\n\nThe first positive return to $5$ occurs at step $11$. Thus $a(11)=5$ and $a(j)\\ne5$ for $1\\le j<11$. The recurrence $a(i+11)=a(i)$ holds for every $i\\ge0$, with least positive period $11$."
+    },
+    "dependencies": "Natural numbers, primality, divisibility, finite lists of divisors, minima and function iteration.",
+    "domains": "The multiplier is two and the start is five. Factor pairs consist of two positive integers, possibly equal. Indices start at zero.",
+    "nonvacuity": "The starting value five is in the domain. Index zero records the start and is excluded from positive returns.",
+    "preparer": "site-publication-0c18a66bbe301d00efeccdadc10a275e73a66d05",
+    "reviewer": "site-review-avLngMNHi5SbBrRgjtQ6dYz0VaDO8vMbNJmRTKYQM20",
+    "source_sha256": "48809f9a90ba37e5a617e34433e87413265b15d231492e108f8f6b687bba350d",
+    "target_digest": "128c37fbcf428a56f3d9267f43d52cd65654077e812a471b324835f2bc926fae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chen Honghao"
+    ],
+    "locator": "Chen Honghao, OEIS A399797, revision sixty, lines two through five and eleven through twenty three. The orbit of five for multiplier two and its return.",
+    "path": "README.md",
+    "prior_credit": "Chen Honghao lists the orbit and recurrence in OEIS A399797. Paolo Xausa contributed code for the repeated list. YizhiJiao proved the return at step eleven in Open Math Agents. The ordered entries and first return are additional requirements here.",
+    "revision": "0c18a66bbe301d00efeccdadc10a275e73a66d05",
+    "sha256": "48809f9a90ba37e5a617e34433e87413265b15d231492e108f8f6b687bba350d"
+  },
+  "source_digest": "48809f9a90ba37e5a617e34433e87413265b15d231492e108f8f6b687bba350d",
+  "sources": {
+    "README.md": {
+      "sha256": "48809f9a90ba37e5a617e34433e87413265b15d231492e108f8f6b687bba350d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Logic.Function.Iterate\n\ndef chenPairSum (n : ℕ) : ℕ :=\n  (List.range' 1 n).foldl\n    (fun best d => if d ∣ n then min best (d + n / d) else best) (1 + n)\n\ndef chenStep (k n : ℕ) : ℕ :=\n  if n.Prime then k * n + 1 else chenPairSum n\n\ndef chenOrbit (i : ℕ) : ℕ := (chenStep 2)^[i] 5\n\ndef wishpool_target_prop : Prop :=\n  (List.range 67).map chenOrbit =\n    [5,11,23,47,95,24,10,7,15,8,6,\n     5,11,23,47,95,24,10,7,15,8,6,\n     5,11,23,47,95,24,10,7,15,8,6,\n     5,11,23,47,95,24,10,7,15,8,6,\n     5,11,23,47,95,24,10,7,15,8,6,\n     5,11,23,47,95,24,10,7,15,8,6,5] ∧\n  (List.range 11).map chenOrbit = [5,11,23,47,95,24,10,7,15,8,6] ∧\n  ((List.range 11).map chenOrbit).Nodup ∧\n  chenOrbit 11 = 5 ∧\n  (∀ j : ℕ, 0 < j → j < 11 → chenOrbit j ≠ 5) ∧\n  (∀ i : ℕ, chenOrbit (i + 11) = chenOrbit i)\n",
+    "state": "preparing",
+    "target_digest": "128c37fbcf428a56f3d9267f43d52cd65654077e812a471b324835f2bc926fae"
+  },
+  "target_id": "proposition"
+}
