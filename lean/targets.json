@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-174622-7463-ChenPrimeFactorPairOrbitOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "128c37fbcf428a56f3d9267f43d52cd65654077e812a471b324835f2bc926fae",
+      "source": {
+        "revision": "0c18a66bbe301d00efeccdadc10a275e73a66d05",
+        "path": "README.md",
+        "sha256": "48809f9a90ba37e5a617e34433e87413265b15d231492e108f8f6b687bba350d",
+        "authors": [
+          "Chen Honghao"
+        ],
+        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines two through five and eleven through twenty three. The orbit of five for multiplier two and its return.",
+        "prior_credit": "Chen Honghao lists the orbit and recurrence in OEIS A399797. Paolo Xausa contributed code for the repeated list. YizhiJiao proved the return at step eleven in Open Math Agents. The ordered entries and first return are additional requirements here."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nSet $a(i)=F_2^i(5)$ for integers $i\\ge0$. Verify the following description of the orbit.\n\nThe first eleven values are pairwise distinct and form the ordered block\n$$B=(5,11,23,47,95,24,10,7,15,8,6).$$\nFrom index $0$ through $66$ the list consists of six copies of $B$ followed by one more $5$.\n\nThe first positive return to $5$ occurs at step $11$. Thus $a(11)=5$ and $a(j)\\ne5$ for $1\\le j<11$. The recurrence $a(i+11)=a(i)$ holds for every $i\\ge0$, with least positive period $11$.",
+          "title": "The ordered orbit of five and its least period under the prime and factor pair rule",
+          "value": "Checking the order and the first return identifies the precise cycle in the separate conjecture about all starting values."
+        },
+        "zh": {
+          "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n对非负整数 $i$，设 $a(i)=F_2^i(5)$。核实这条轨道的以下性质。\n\n前十一项两两不同，依次组成数列\n$$B=(5,11,23,47,95,24,10,7,15,8,6).$$\n从下标 $0$ 到 $66$ 的各项恰为连续六份 $B$，最后再接一个 $5$。\n\n从 $5$ 出发，首次回到 $5$ 恰在第 $11$ 步，即 $a(11)=5$，且 $1\\le j<11$ 时 $a(j)\\ne5$。对每个 $i\\ge0$ 都有 $a(i+11)=a(i)$，最小正周期为 $11$。",
+          "title": "素数与因数对迭代中从五出发的轨道和最小周期",
+          "value": "核对逐项顺序与首次返回时间，就能确定另一道关于所有起点的猜想所指的循环。"
+        }
+      }
+    }
+  }
 }
